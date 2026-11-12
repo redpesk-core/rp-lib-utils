@@ -1,4 +1,6 @@
-* version 0.4.3
+# Changelog
+
+## 0.4.3 -
 
 - Add rp-jsonc-iter for walking in JSON-C objects
 - Add rp_jsonc_path_t for path when walking in JSON-C objects
@@ -9,18 +11,18 @@
 - Add tool 'data2cstr' for producing a C string from data (#9580)
 - Add tool 'info2skel' for producing binding skeleton from info description (#9579)
 
-* version 0.4.2
+## 0.4.2 - 2026-10-21
 
 - Fix of issues reported by -fanalyze
 - Improve compatibility with C++
 
-* version 0.4.1
+## 0.4.1 - 2026-09-22
 
 - Fix of memory allocation error in rp-curl (#9450)
 - Add including multiple files or directories in $ref expander of JSON-C (#9447)
 - Add expansion of yaml files (#9131)
 
-* version 0.4.0
+## 0.4.0 - 2026-08-25
 
 - Cleaning
 - Add compilation warnings
@@ -33,92 +35,92 @@
 - Fix serious bug in rp-base64
 - Fix serious bug in rp-enum-map
 
-* version 0.3.1
+## 0.3.1 - 2026-03-23
 
 - Add escaping of $ using $$
 - Tiny refactor of JSON expander
 - Renaming of functions jconf_... to rp_conf_...
 - Add default JSON expander
 
-* version 0.3.0
+## 0.3.0 - 2025-09-25
 
 - Add macros for testing version
 - Add string conversion to integer
 - Allows getting json-c numbers from formatted strings
 
-* version 0.2.4
+## 0.2.4 - 2025-06-10
 
 - Remove dependency to libsystemd
 
-* version 0.2.3
+## 0.2.3 - 2025-05-07
 
 - Ensure empty string value when query parameter without value
 
-* version 0.2.2
+## 0.2.2 - 2025-03-05
 
 - Adaptation to Zephyr
 - Added bit masks for log settings
 - Static lib compiled with -fPIC
 
-* version 0.2.1
+## 0.2.1 - 2024-10-30
 
 - Fix buffer overflow in variable expansion
 
-* version 0.2.0
+## 0.2.0 - 2024-10-22
 
 - split in libraries: librp-utils-core, librp-utils-file, librp-utils-socket,
   librp-utils-json-c, librp-utils-yaml and librp-utils-curl, while keeping
   the whole in one big library for compatibility with librp-utils
 
-* version 0.1.5
+## 0.1.5 - 2024-10-18
 
 - Fix building when WITHOUT_DIRENT is ON
 - Added function `rp_whichprog`
 - Added escaping of $ and \ in variable expansion
 - Added default variable values in expansions ${x-y} or ${x:-y}
 
-* version 0.1.4
+## 0.1.4 - 2024-09-06
 
 - fix of build scripts
 
-* version 0.1.3
+## 0.1.3 - 2024-08-28
 
 - add function to easily get a value after using rp_unescape_args
 
-* version 0.1.2
+## 0.1.2 - 2024-08-23
 
 - improvement of cmake conditional builds
 
-* version 0.1.1
+## 0.1.1 - 2024-05-28
 
 - rollback to json-c >= 0.13
 
-* version 0.1.0
+## 0.1.0 - 2024-04-16
 
 - explain that, for jsonc wrap/unwrap, I is for int64_t
 - add u and U indicators to jsonc wrap/unwrap
 - depends on json-c >= 0.14
 - removal of rp-jsonc-locator
 
-* version 0.0.9
+## 0.0.9 - 2024-04-11
 
 - more useable includes
 - allow conditional compilation adapted to environment
 - can build on top of musl
 - rework and improved read of YAML files
 
-* version 0.0.8
+## 0.0.8 - 2024-02-09
 
 - improve usability of includes
 
-* version 0.0.7
+## 0.0.7 - 2024-01-29
 
 - correctly read quoted numbers, booleans or nulls
 
-* version 0.0.6
+## 0.0.6 - 2023-09-06
 
 - move rp-socket to sys
 
-* version 0.0.5
+## 0.0.5 - 2023-03-22
 
 - fix abstract socket length
