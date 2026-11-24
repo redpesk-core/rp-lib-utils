@@ -564,11 +564,17 @@ int get_session(struct json_object *obj)
 	return y;
 }
 
-void print_session(struct json_object *p)
+void print_session(struct json_object *p, struct json_object *verb)
 {
 	int s, c, l;
+	struct json_object *x;
 
 	s = p ? get_session(p) : 0;
+	if (json_object_object_get_ex(verb, "session-close", &x)) {
+		if (json_object_is_type(x, json_type_boolean)
+		 && json_object_get_boolean(x))
+			s |= SESSION_CLOSE;
+	}
 	c = 1;
 	if (s & SESSION_CHECK) {
 		printf("%s", "|AFB_SESSION_CHECK" + c);
@@ -627,12 +633,10 @@ void print_struct_verb(const char *name, struct json_object *obj)
 		print_verb_cbname(name);
 		printf(">(\n        \"%s\"", name);
 		printf(",\n        nullptr");
-		if (p) {
-			printf(",\n        ");
-			print_session(p);
-			if (dp)
-				printf(",\n        %s", json_object_get_string(dp));
-		}
+		printf(",\n        ");
+		print_session(p, obj);
+		if (dp)
+			printf(",\n        %s", json_object_get_string(dp));
 		printf("),\n");
 	}
 	else {
@@ -646,14 +650,14 @@ void print_struct_verb(const char *name, struct json_object *obj)
 		printf(
 			",\n"
 			"        .auth = %s,\n"
-			, p && dp ? json_object_get_string(dp) : "NULL"
+			, dp ? json_object_get_string(dp) : "NULL"
 		);
 		printf(
 			"        .info    = NULL,\n"
 			"        .vcbdata = NULL,\n"
 			"        .session = "
 		);
-		print_session(p);
+		print_session(p, obj);
 		printf(
 			",\n"
 			"        .glob = 0\n"
