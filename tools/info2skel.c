@@ -618,16 +618,16 @@ void print_declare_verb(const char *name, struct json_object *obj)
 
 void print_struct_verb(const char *name, struct json_object *obj)
 {
-	struct json_object *p;
+	struct json_object *p, *dp;
 
 	p = permissions_of_verb(obj);
+	dp = p ? decl_perm(p) : NULL;
 	if (cpp >= 2) {
 		printf("    afb::verb<");
 		print_verb_cbname(name);
 		printf(">(\n        \"%s\"", name);
 		printf(",\n        nullptr");
 		if (p) {
-			struct json_object *dp = decl_perm(p);
 			printf(",\n        ");
 			print_session(p);
 			if (dp)
@@ -646,7 +646,7 @@ void print_struct_verb(const char *name, struct json_object *obj)
 		printf(
 			",\n"
 			"        .auth = %s,\n"
-			, p && decl_perm(p) ? json_object_get_string(decl_perm(p)) : "NULL"
+			, p && dp ? json_object_get_string(dp) : "NULL"
 		);
 		printf(
 			"        .info    = NULL,\n"
