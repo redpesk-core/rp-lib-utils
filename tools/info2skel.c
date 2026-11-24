@@ -491,13 +491,11 @@ void declare_permissions(const char *name, struct json_object *obj)
 }
 
 
-#define SESSION_CLOSE  0x000001
-#define SESSION_RENEW  0x000010
-#define SESSION_CHECK  0x000100
-#define SESSION_LOA_1  0x001000
-#define SESSION_LOA_2  0x011000
-#define SESSION_LOA_3  0x111000
-#define SESSION_MASK   0x111111
+#define SESSION_CLOSE  0x00001
+#define SESSION_CHECK  0x00010
+#define SESSION_LOA_1  0x00100
+#define SESSION_LOA_2  0x01100
+#define SESSION_LOA_3  0x11100
 
 
 int get_session(struct json_object *obj);
@@ -536,10 +534,6 @@ int get_session(struct json_object *obj)
 	else if (json_object_object_get_ex(obj, "allOf", &x)) {
 		y = get_session_a(0, x);
 	}
-	else if (json_object_object_get_ex(obj, "not", &x)) {
-		y = get_session(x);
-		y = 0;
-	}
 	else if (json_object_object_get_ex(obj, "LOA", &x)) {
 		switch (json_object_get_int(x)) {
 		case 3: y = SESSION_LOA_3; break;
@@ -552,13 +546,6 @@ int get_session(struct json_object *obj)
 		a = json_object_get_string(x);
 		if (!strcmp(a, "check"))
 			y = SESSION_CHECK;
-		else if (!strcmp(a, "close"))
-			y = SESSION_CLOSE;
-	}
-	else if (json_object_object_get_ex(obj, "token", &x)) {
-		a = json_object_get_string(x);
-		if (!strcmp(a, "refresh"))
-			y = SESSION_RENEW;
 	}
 
 	return y;
@@ -594,10 +581,6 @@ void print_session(struct json_object *p, struct json_object *verb)
 	}
 	if (s & SESSION_CLOSE) {
 		printf("%s", "|AFB_SESSION_CLOSE" + c);
-		c = 0;
-	}
-	if (s & SESSION_RENEW) {
-		printf("%s", "|AFB_SESSION_REFRESH" + c);
 		c = 0;
 	}
 	if (c)
