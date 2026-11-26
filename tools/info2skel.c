@@ -607,20 +607,29 @@ void print_declare_verb(const char *name, struct json_object *obj)
 
 void print_struct_verb(const char *name, struct json_object *obj)
 {
-	struct json_object *p, *dp;
+	struct json_object *p, *dp, *gl;
+	int glob;
+
+	glob = json_object_object_get_ex(obj, "glob", &gl)
+		&& json_object_is_type(gl, json_type_boolean)
+		&& !!json_object_get_boolean(gl);
 
 	p = permissions_of_verb(obj);
 	dp = p ? decl_perm(p) : NULL;
 	if (cpp >= 2) {
 		printf("    afb::verb<");
 		print_verb_cbname(name);
-		printf(">(\n        \"%s\"", name);
-		printf(",\n        nullptr");
-		printf(",\n        ");
+		printf(">(\n"
+		       "        \"%s\",\n"
+		       "        nullptr,\n"
+		       "        ", name);
 		print_session(p, obj);
-		if (dp)
-			printf(",\n        %s", json_object_get_string(dp));
-		printf("),\n");
+		printf(",\n"
+		       "        %s,\n"
+		       "        %s\n"
+		       "    ),\n"
+		       , dp ? json_object_get_string(dp) : "nullptr"
+		       , glob ? "true" : "false");
 	}
 	else {
 		printf(
@@ -643,8 +652,9 @@ void print_struct_verb(const char *name, struct json_object *obj)
 		print_session(p, obj);
 		printf(
 			",\n"
-			"        .glob = 0\n"
+			"        .glob = %d\n"
 			"    },\n"
+			, glob
 		);
 	}
 }
