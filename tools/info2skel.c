@@ -759,6 +759,13 @@ void afbinfo_enum_verbs(void (*func)(const char *name, struct json_object *obj))
 			name = json_object_get_string(onam);
 			func(name, obj);
 		}
+		else if (json_object_is_type(obj, json_type_string)) {
+			static struct json_object *empty = NULL;
+			if (empty == NULL)
+				empty = json_object_new_object();
+			name = json_object_get_string(obj);
+			func(name, empty);
+		}
 	}
 }
 
