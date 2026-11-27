@@ -3,13 +3,15 @@
 ## 0.4.3 -
 
 - Add rp-jsonc-iter for walking in JSON-C objects
-- Add rp_jsonc_path_t for path when walking in JSON-C objects
-- Add JSON pointer expression of rp_jsonc_path_t
-- Rewrite of rp_jsonc_expand for using rp_jsonc_iter_alter
-- Remove function rp_jsonc_path
-- Add function rp_jsonc_path_search for resolving JSON pointer (#9571)
+- Add rp\_jsonc\_path\_t for path when walking in JSON-C objects
+- Add JSON pointer expression of rp\_jsonc\_path\_t
+- Rewrite of rp\_jsonc\_expand for using rp\_jsonc\_iter\_alter
+- Remove function rp\_jsonc\_path
+- Add function rp\_jsonc\_path\_search for resolving JSON pointer (#9571)
 - Add tool 'data2cstr' for producing a C string from data (#9580)
 - Add tool 'info2skel' for producing binding skeleton from info description (#9579)
+- Fix of rp\_curl\_content\_type\_is
+- Change CHANGELOG encoding to markdown
 
 ## 0.4.2 - 2026-10-21
 
@@ -39,7 +41,7 @@
 
 - Add escaping of $ using $$
 - Tiny refactor of JSON expander
-- Renaming of functions jconf_... to rp_conf_...
+- Renaming of functions jconf\_... to rp\_conf\_...
 - Add default JSON expander
 
 ## 0.3.0 - 2025-09-25
@@ -74,8 +76,8 @@
 
 ## 0.1.5 - 2024-10-18
 
-- Fix building when WITHOUT_DIRENT is ON
-- Added function `rp_whichprog`
+- Fix building when WITHOUT\_DIRENT is ON
+- Added function `rp\_whichprog`
 - Added escaping of $ and \ in variable expansion
 - Added default variable values in expansions ${x-y} or ${x:-y}
 
@@ -85,7 +87,7 @@
 
 ## 0.1.3 - 2024-08-28
 
-- add function to easily get a value after using rp_unescape_args
+- add function to easily get a value after using rp\_unescape\_args
 
 ## 0.1.2 - 2024-08-23
 
@@ -97,7 +99,7 @@
 
 ## 0.1.0 - 2024-04-16
 
-- explain that, for jsonc wrap/unwrap, I is for int64_t
+- explain that, for jsonc wrap/unwrap, I is for int64\_t
 - add u and U indicators to jsonc wrap/unwrap
 - depends on json-c >= 0.14
 - removal of rp-jsonc-locator

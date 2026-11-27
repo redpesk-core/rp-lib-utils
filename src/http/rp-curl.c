@@ -141,7 +141,12 @@ const char *rp_curl_get_content_type(CURL *curl)
 int rp_curl_content_type_is(CURL *curl, const char *value)
 {
 	const char *actual = rp_curl_get_content_type(curl);
-	return actual != NULL && !strncasecmp(actual, value, strcspn(actual, "; "));
+	if (actual != NULL) {
+		size_t len = strcspn(actual, "; \t");
+		if (len == strlen(value) && strncasecmp(actual, value, len) == 0)
+			return 1;
+	}
+	return 0;
 }
 
 int rp_curl_headers_add(struct curl_slist **headers, const char *value)
