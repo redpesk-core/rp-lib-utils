@@ -587,9 +587,15 @@ void print_session(struct json_object *p, struct json_object *verb)
 		printf("AFB_SESSION_NONE");
 }
 
-void print_verb_cbname(const char *name)
+void print_verb_cbname(const char *name, struct json_object *obj)
 {
-	printf("%s%s%s" , prefix, cify(name), postfix);
+	struct json_object *xname;
+
+	if (json_object_is_type(obj, json_type_object)
+	 && json_object_object_get_ex(obj, "x-procname", &xname))
+		printf("%s" , json_object_get_string(xname));
+	else
+		printf("%s%s%s" , prefix, cify(name), postfix);
 }
 
 void print_declare_verb(const char *name, struct json_object *obj)
@@ -597,7 +603,7 @@ void print_declare_verb(const char *name, struct json_object *obj)
 	if (TEST(scope))
 		printf("%s ", scope);
 	printf("void ");
-	print_verb_cbname(name);
+	print_verb_cbname(name, obj);
 
 	if (cpp <= 1)
 		printf("(afb_req_t request, unsigned argc, afb_data_t const argv[]);\n");
@@ -618,7 +624,7 @@ void print_struct_verb(const char *name, struct json_object *obj)
 	dp = p ? decl_perm(p) : NULL;
 	if (cpp >= 2) {
 		printf("    afb::verb<");
-		print_verb_cbname(name);
+		print_verb_cbname(name, obj);
 		printf(">(\n"
 		       "        \"%s\",\n"
 		       "        nullptr,\n"
@@ -638,7 +644,7 @@ void print_struct_verb(const char *name, struct json_object *obj)
 			"        .callback = "
 			, name
 		);
-		print_verb_cbname(name);
+		print_verb_cbname(name, obj);
 		printf(
 			",\n"
 			"        .auth = %s,\n"

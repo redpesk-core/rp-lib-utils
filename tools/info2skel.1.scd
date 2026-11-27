@@ -63,6 +63,11 @@ The below example shows a full featured info.
 		"declare": BOOLEAN,
 		"name": STRING
 	},
+	"verbs": [
+		{
+			"x-procname": STRING,
+			...
+		...
 	...
 }
 ```
@@ -111,6 +116,9 @@ Known entries, all optional, are:
 
 *name* (STRING)
 	Name of the API to be declared, default is in info at path `/name`.
+
+*x-procname* (STRING)
+	Name of the procedure in generated code.
 
 # LINKS
 
